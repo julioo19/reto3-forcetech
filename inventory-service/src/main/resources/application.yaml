@@ -1,0 +1,26 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: inventory-service
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5433/inventory_db
+    username: app
+    password: app
+  sql:
+    init:
+      mode: always
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/pedidos
+springdoc:
+  paths-to-match: /api/v1/inventory/products/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

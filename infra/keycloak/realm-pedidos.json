@@ -1,0 +1,26 @@
+{
+  "realm": "pedidos",
+  "enabled": true,
+  "accessTokenLifespan": 900,
+  "roles": { "realm": [ { "name": "USER" } ] },
+  "clients": [
+    {
+      "clientId": "postman-client",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "julio",
+      "enabled": true,
+      "email": "julio@test.com",
+      "emailVerified": true,
+      "firstName": "Julio",
+      "lastName": "Montalvan",
+      "credentials": [ { "type": "password", "value": "julio123", "temporary": false } ],
+      "realmRoles": [ "USER" ]
+    }
+  ]
+}

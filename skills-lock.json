@@ -1,0 +1,22 @@
+{
+  "skills": {
+    "spring-webflux-testing": {
+      "commit": "7e7b33174e8b4cf7d756b73d76ec4ebd3f82568c",
+      "computedHash": "ac090f4d457f85ab3daf9d38dc0dd7b45cfc0285f43955d805c8ad37b308414c",
+      "installMode": "copy",
+      "skillPath": "skills/spring-webflux-testing/SKILL.md",
+      "source": "spring-ai-community/spring-testing-skills",
+      "sourceType": "github"
+    },
+    "webflux-reactive-patterns": {
+      "commit": "bbb43093502b11d1df117d50f9ae7227a679ce96",
+      "computedHash": "1bcc2e23c1df07a985355840ba8b633b154f84d0906ef170be684b7f4e988ad4",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "skills/spring-boot-4/webflux-reactive-patterns/SKILL.md",
+      "source": "rrezartprebreza/spring-boot-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
