@@ -11,4 +11,5 @@ public interface OrderService {
     Mono<OrderResponse> findById(Long id);
     Flux<OrderStatusHistoryResponse> findHistory(Long id);
     Mono<OrderResponse> cancel(Long id, String traceId);
+    Mono<OrderResponse> reorder(Long id, String customerId, String traceId);
 }
