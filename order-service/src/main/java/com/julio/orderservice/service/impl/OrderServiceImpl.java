@@ -94,6 +94,29 @@ public class OrderServiceImpl implements OrderService {
                 .flatMap(this::toResponse);
     }
 
+    // El pedido original solo se lee: create genera uno nuevo y vuelve a validar el stock
+    @Override
+    public Mono<OrderResponse> reorder(Long id, String customerId, String traceId) {
+        return findOwnedOrder(id, customerId)
+                .flatMap(this::requireConfirmed)
+                .flatMap(original -> toCreateRequest(original.getIdOrder()))
+                .doOnNext(request -> log.info("Repitiendo el pedido {}", id))
+                .flatMap(request -> create(request, customerId, traceId));
+    }
+
+    private Mono<Order> requireConfirmed(Order order) {
+        return order.getStatus() == OrderStatus.CONFIRMED
+                ? Mono.just(order)
+                : Mono.error(new OrderNotReorderableException(order.getIdOrder(), order.getStatus()));
+    }
+
+    private Mono<CreateOrderRequest> toCreateRequest(Long orderId) {
+        return orderItemRepository.findByOrderId(orderId)
+                .map(item -> new OrderItemRequest(item.getProductId(), item.getQuantity()))
+                .collectList()
+                .map(CreateOrderRequest::new);
+    }
+
     private Mono<Void> releaseStock(Long orderId) {
         return orderItemRepository.findByOrderId(orderId)
                 .map(item -> new InventoryReservationItem(item.getProductId(), item.getQuantity()))
@@ -128,6 +151,12 @@ public class OrderServiceImpl implements OrderService {
 
     private Mono<Order> findOrder(Long id) {
         return orderRepository.findById(id)
+                .switchIfEmpty(Mono.error(() -> new OrderNotFoundException(id)));
+    }
+
+    private Mono<Order> findOwnedOrder(Long id, String customerId) {
+        return findOrder(id)
+                .filter(order -> customerId.equals(order.getCustomerId()))
                 .switchIfEmpty(Mono.error(() -> new OrderNotFoundException(id)));
     }
 

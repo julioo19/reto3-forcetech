@@ -44,4 +44,12 @@ public class OrderController {
         return orderService.cancel(id, traceId);
     }
 
+    @PostMapping("/{id}/reorder")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Mono<OrderResponse> reorder(@PathVariable Long id,
+                                       @AuthenticationPrincipal Jwt jwt,
+                                       @RequestHeader(value = TRACE_ID_HEADER, required = false) String traceId) {
+        return orderService.reorder(id, jwt.getSubject(), traceId);
+    }
+
 }
